@@ -1,1 +1,15 @@
-site_name: My Docs
+site_name: DNB Webarchive Katalog
+theme:
+  name: mkdocs
+  custom_dir: templates
+plugins:
+  - mkrdf:
+      graph_file: data/websites.ttl
+      base_iri: https://d-nb.info/
+      class_template_map:
+        http://purl.org/lobid/lv#ArchivedWebPage: archivedwebpage.html
+        https://schema.org/WebPage: webpage.html
+        https://github.com/DOWARC/dowarc#WARCfile: warcfile.html
+        https://github.com/DOWARC/dowarc#WARCrecord: warcrecord.html
+      instance_template_map:
+        https://webarchiv.dnb.de/: home.html

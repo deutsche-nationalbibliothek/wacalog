@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block htmltitle %}
+<title>ArchivedWebPage: {{ resource_iri }}</title>
+{% endblock %}
+
+{% block content %}
+<h1>Snapshot</h1>
+
+<pre>lv:ArchivedWebPage</pre>
+<pre>{{ page.meta.resource_iri }}</pre>
+
+{{ page.content }}
+
+{% endblock %}

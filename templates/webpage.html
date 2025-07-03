@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block htmltitle %}
+<title>Webpage: {{ resource_iri }}</title>
+{% endblock %}
+
+{% block content %}
+<h1>Webpage</h1>
+
+<pre>schema:WebPage</pre>
+<pre>{{ page.meta.resource_iri }}</pre>
+
+<dl>
+  <dt>dc:title</dt>
+  <dd>{{ resource["dc:title"] | first }}</dd>
+  <dt>foaf:isPrimaryTopicOf</dt>
+  <dd>{{ resource["foaf:isPrimaryTopicOf"] | first }}</dd>
+</dl>
+
+{{ page.content }}
+
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% set webpage_query = "select ?resource_iri { ?resource_iri a schema:WebPage . }" %}
+{% set snapshot_query = "select ?resource_iri { ?resource_iri a lv:ArchivedWebPage . }" %}
+{% set warcfile_query = "select ?resource_iri { ?resource_iri a dowarc:WARCfile . }" %}
+
+{% block htmltitle %}
+<title>Das Webarchiv der Zukunft</title>
+{% endblock %}
+
+{% block content %}
+
+{{ page.content }}
+
+<h2>Webpages</h2>
+
+<ul>
+{% for row in graph | query(webpage_query) %}
+<li><a href="{{ row.resource_iri | iri_resolver }}">{{ row.resource_iri }}</a></li>
+{% endfor %}
+</ul>
+
+<h2>Snapshots</h2>
+
+<ul>
+{% for row in graph | query(snapshot_query) %}
+<li><a href="{{ row.resource_iri | iri_resolver }}">{{ row.resource_iri }}</a></li>
+{% endfor %}
+</ul>
+
+<h2>WARC Files</h2>
+
+<ul>
+{% for row in graph | query(warcfile_query) %}
+<li><a href="{{ row.resource_iri | iri_resolver }}">{{ row.resource_iri }}</a></li>
+{% endfor %}
+</ul>
+
+{% endblock %}
