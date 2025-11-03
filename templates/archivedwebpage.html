@@ -22,8 +22,6 @@
   <dd>{{ resource["dc:identifier"] | first }}</dd>
   <dt>dc:date</dt>
   <dd>{{ snapshot_date }}</dd>
-  <dt>dc:title</dt>
-  <dd>{{ resource["dc:title"] | first }}</dd>
   <dt>dcterms:isPartOf (Website)</dt>
   <dd><a href="{{ website | iri_resolver }}">{{ website_title }}</a></dd>
   <dt>foaf:primaryTopic</dt>
