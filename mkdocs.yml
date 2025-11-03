@@ -14,10 +14,10 @@ plugins:
       base_iri: https://d-nb.info/
       class_template_map:
         http://purl.org/lobid/lv#ArchivedWebPage: archivedwebpage.html
-        https://schema.org/WebPage: webpage.html
+        http://purl.org/ontology/bibo/Website: website.html
         https://github.com/DOWARC/dowarc#WARCfile: warcfile.html
         https://github.com/DOWARC/dowarc#WARCrecord: warcrecord.html
       instance_template_map:
-        https://webarchiv.dnb.de/: home.html
+        https://webarchiv.apps.dnb.de/wacalog/: home.html
 hooks:
   - plugins/datetime_format.py
