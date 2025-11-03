@@ -1,10 +1,10 @@
 from datetime import datetime
 
 def on_env(env, config, files, **kwargs):
-    def datetime_parse(value, format="%y-%m-%d %H:%M"):
+    def datetime_parse(value, format="%Y-%m-%d %H:%M"):
         return datetime.strptime(str(value), format)
 
-    def datetime_format(value, format="%y-%m-%d %H:%M"):
+    def datetime_format(value, format="%Y-%m-%d %H:%M"):
         return value.strftime(format)
 
     env.filters["datetime_format"] = datetime_format
