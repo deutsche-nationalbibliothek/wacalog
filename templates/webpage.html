@@ -5,6 +5,7 @@
 {% endblock %}
 
 {% block content %}
+{% set pageUrl = resource["foaf:primaryTopic"] | first %}
 <h1>Webpage</h1>
 
 <pre>schema:WebPage</pre>
@@ -13,9 +14,20 @@
 <dl>
   <dt>dc:title</dt>
   <dd>{{ resource["dc:title"] | first }}</dd>
-  <dt>foaf:isPrimaryTopicOf</dt>
-  <dd>{{ resource["foaf:isPrimaryTopicOf"] | first }}</dd>
+  <dt>foaf:primaryTopic</dt>
+  <dd>{{ pageUrl }}</dd>
 </dl>
+
+<a href="{{ config.playback_base }}*/{{ pageUrl }}">Playback</a>
+<a href="{{ page.meta.resource_iri }}">Katalog</a>
+
+{% set snapshots = resource | properties_inv("dcterms:isPartOf") %}
+
+<ul>
+  {% for snapshot in snapshots %}
+  <li><a href="{{ snapshot | iri_resolver }}">{{ snapshot }}</a></li>
+  {% endfor %}
+</ul>
 
 {{ page.content }}
 
