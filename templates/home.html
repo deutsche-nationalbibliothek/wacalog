@@ -16,14 +16,16 @@
 <h2>Collections</h2>
 <ul>
 {% for row in resource | query(collection_query) %}
-<li><a href="{{ row.resource_iri | iri_resolver }}">{{ row.resource_iri }}</a></li>
+{% set title = row.resource_iri | property("dc:title") %}
+<li><a href="{{ row.resource_iri | iri_resolver }}">{{ title }} ({{ row.resource_iri }})</a></li>
 {% endfor %}
 </ul>
 
 <h2>Websites</h2>
 <ul>
 {% for row in resource | query(website_query) %}
-<li><a href="{{ row.resource_iri | iri_resolver }}">{{ row.resource_iri }}</a></li>
+{% set title = row.resource_iri | property("dc:title") %}
+<li><a href="{{ row.resource_iri | iri_resolver }}">{{ title }} ({{ row.resource_iri }})</a></li>
 {% endfor %}
 </ul>
 
