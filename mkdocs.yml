@@ -1,4 +1,5 @@
 site_name: DNB Webarchive Katalog
+playback_base: http://webarchiv.apps.dnb.de/wayback/warcs/
 logo_path: resources/images/logo.png
 theme:
   name: null

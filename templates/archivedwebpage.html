@@ -5,10 +5,24 @@
 {% endblock %}
 
 {% block content %}
+{% set snapshot_date = resource["bibo:issue"] | first %}
+{% set webpage = resource["dcterms:isPartOf"] | first %}
+{% set pageUrl = webpage["foaf:primaryTopic"] | first %}
+{% set snapshot_date_parsed = snapshot_date | datetime_parse("%Y-%m-%d") %}
 <h1>Snapshot</h1>
 
 <pre>lv:ArchivedWebPage</pre>
 <pre>{{ page.meta.resource_iri }}</pre>
+
+<dl>
+  <dt>dcterms:isPartOf</dt>
+  <dd><a href="{{ webpage | iri_resolver }}">{{ webpage }}</a></dd>
+  <dt>bibo:issue</dt>
+  <dd>{{ snapshot_date }}</dd>
+</dl>
+
+<a href="{{ config.playback_base }}{{ snapshot_date_parsed | datetime_format("%Y%m%d") }}/{{ pageUrl }}">Playback</a>
+<a href="{{ resource_iri }}">Katalog</a>
 
 {{ page.content }}
 
