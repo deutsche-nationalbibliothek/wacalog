@@ -15,6 +15,7 @@ plugins:
       class_template_map:
         http://purl.org/lobid/lv#ArchivedWebPage: archivedwebpage.html
         http://purl.org/ontology/bibo/Website: website.html
+        http://purl.org/ontology/bibo/Series: collection.html
         https://github.com/DOWARC/dowarc#WARCfile: warcfile.html
         https://github.com/DOWARC/dowarc#WARCrecord: warcrecord.html
       instance_template_map:
