@@ -1,7 +1,12 @@
 site_name: DNB Webarchive Katalog
+logo_path: resources/images/logo.png
 theme:
-  name: mkdocs
+  name: null
   custom_dir: templates
+extra_css:
+  - resources/css/bootstrap.min.css
+extra_javascript:
+  - resources/js/bootstrap.min.js
 plugins:
   - mkrdf:
       graph_file: data/websites.ttl
