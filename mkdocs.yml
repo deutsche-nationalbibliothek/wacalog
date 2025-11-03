@@ -13,3 +13,5 @@ plugins:
         https://github.com/DOWARC/dowarc#WARCrecord: warcrecord.html
       instance_template_map:
         https://webarchiv.dnb.de/: home.html
+hooks:
+  - plugins/datetime_format.py
