@@ -11,6 +11,7 @@ extra_javascript:
 plugins:
   - mkrdf:
       graph_file: data/websites.ttl
+      # sparql_endpoint: http://localhost:8080/
       base_iri: https://d-nb.info/
       class_template_map:
         http://purl.org/lobid/lv#ArchivedWebPage: archivedwebpage.html
