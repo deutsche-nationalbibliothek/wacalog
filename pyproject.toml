@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.11,<4.0"
 dependencies = [
     "mkdocs (>=1.6.1,<2.0.0)",
-    "mkrdf (>=0.1.2,<0.2.0)"
+    "mkrdf @ git+https://github.com/aksw/mkrdf@feature/buildFromSparql",
 ]
 
 
