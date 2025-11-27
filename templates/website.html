@@ -15,15 +15,17 @@
   <dd>{{ resource["dc:identifier"] | first }}</dd>
   <dt>dc:title</dt>
   <dd>{{ resource["dc:title"] | first }}</dd>
-  <dt>dcterms:isPartOf (Collection)</dt>
-  {% set collections = resource["dcterms:isPartOf"] %}
-  {% for collection in collections %}
-  {% set collection_title = collection["dc:title"] | first or "" %}
-  <dd><a href="{{ collection | iri_resolver }}">{{ collection_title }}</a></dd>
-  {% endfor %}
+  {% set collections = resource["dcterms:isPartOf"] -%}
+  {% for collection in collections -%}
+    {% if loop.first -%}
+    <dt>dcterms:isPartOf (Collection)</dt>
+    {% endif -%}
+    {% set collection_title = collection["dc:title"] | first or "" -%}
+    <dd><a href="{{ collection | iri_resolver }}">{{ collection_title }}</a></dd>
+  {%- endfor %}
   <dt>foaf:primaryTopic</dt>
-  {% set pageResource = resource["foaf:primaryTopic"] | first %}
-  {% set pageUrl = pageResource.identifier %}
+  {% set pageResource = resource["foaf:primaryTopic"] | first -%}
+  {% set pageUrl = pageResource.identifier -%}
   <dd><a href="{{ pageResource | iri_resolver }}">{{ pageUrl }}</a></dd>
 </dl>
 
