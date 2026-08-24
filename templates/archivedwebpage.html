@@ -19,7 +19,7 @@
 
 <dl>
   <dt>dc:identifier</dt>
-  <dd>{{ resource["dc:identifier"] | first }}</dd>
+  <dd>{{ resource["dc:identifier"] | first or "" }}</dd>
   <dt>dc:date</dt>
   <dd>{{ snapshot_date }}</dd>
   <dt>dcterms:isPartOf (Website)</dt>

@@ -12,9 +12,9 @@
 
 <dl>
   <dt>dc:identifier</dt>
-  <dd>{{ resource["dc:identifier"] | first }}</dd>
+  <dd>{{ resource["dc:identifier"] | first or "" }}</dd>
   <dt>dc:title</dt>
-  <dd>{{ resource["dc:title"] | first }}</dd>
+  <dd>{{ resource["dc:title"] | first or "" }}</dd>
   {% set collections = resource["dcterms:isPartOf"] -%}
   {% for collection in collections -%}
     {% if loop.first -%}
