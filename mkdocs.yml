@@ -12,7 +12,7 @@ plugins:
   - mkrdf:
       graph_file: data/websites.ttl
       # sparql_endpoint: http://localhost:8080/
-      base_iri: https://d-nb.info/
+      base_iri: https://webarchiv.dnb.de/
       class_template_map:
         http://purl.org/lobid/lv#ArchivedWebPage: archivedwebpage.html
         http://purl.org/ontology/bibo/Website: website.html
@@ -20,6 +20,7 @@ plugins:
         https://github.com/DOWARC/dowarc#WARCfile: warcfile.html
         https://github.com/DOWARC/dowarc#WARCrecord: warcrecord.html
       instance_template_map:
+        https://webarchiv.dnb.de/: home.html
         https://webarchiv.apps.dnb.de/wacalog/: home.html
 hooks:
   - plugins/datetime_format.py
