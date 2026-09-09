@@ -5,10 +5,10 @@
 {% endblock %}
 
 {% block content %}
-{% set snapshot_date = resource["dc:date"] | first %}
-{% set website = resource["dcterms:isPartOf"] | first %}
-{% set website_title = website["dc:title"] | first %}
-{% set pageResource = resource["foaf:primaryTopic"] | first %}
+{% set snapshot_date = resource["dc:date"] | first or "" %}
+{% set website = resource["dcterms:isPartOf"] | first or "" %}
+{% set website_title = website["dc:title"] | first or "" %}
+{% set pageResource = resource["foaf:primaryTopic"] | first or "" %}
 {% set pageUrl = pageResource.identifier %}
 {% set snapshot_date_parsed = snapshot_date | datetime_parse() %}
 <h1>Snapshot</h1>
