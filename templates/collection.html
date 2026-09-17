@@ -13,7 +13,13 @@
 
 <dl>
   <dt>dc:identifier</dt>
-  <dd>{{ resource["dc:identifier"] | first }}</dd>
+  <dd>
+    <ul>
+      {% for id in resource["dc:identifier"] %}
+      <li>{{ id if id is string else id.identifier }}</li>
+      {% endfor %}
+    </ul>
+  </dd>
   <dt>dc:title</dt>
   <dd>{{ resource["dc:title"] | first }}</dd>
   <dt>dc:subject</dt>
@@ -21,8 +27,15 @@
   <dd><a href="{{ subject | iri_resolver }}">{{ subject.identifier }}</a></dd>
 </dl>
 
+{% set ns = namespace() %}
+{% for id in resource["dc:identifier"] | select("string") %}
+{% if id.startswith("(DE-101)") %}
+  {% set ns.idn = id[8:] %}
+{% endif %}
+{% endfor %}
+
 <div class="btn-group" role="group" aria-label="Basic example">
-<a href="{{ page.meta.resource_iri }}" class="btn btn-outline-secondary">📑 Catalog</a>
+{% if ns.idn is string %}<a href="{{ "https://d-nb.info/" ~ ns.idn }}" class="btn btn-outline-secondary">📑 Catalog</a>{% endif %}
 </div>
 
 {{ page.content }}
