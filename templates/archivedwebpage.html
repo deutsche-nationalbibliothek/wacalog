@@ -16,10 +16,16 @@
 <pre>lv:ArchivedWebPage</pre>
 <pre>{{ page.meta.resource_iri }}</pre>
 
-
+{% set identifiers = resource["dc:identifier"] %}
 <dl>
   <dt>dc:identifier</dt>
-  <dd>{{ resource["dc:identifier"] | first or "" }}</dd>
+  <dd>
+    <ul>
+      {% for id in identifiers %}
+      <li>{{ id if id is string else id.identifier }}</li>
+      {% endfor %}
+    </ul>
+  </dd>
   <dt>dc:date</dt>
   <dd>{{ snapshot_date }}</dd>
   <dt>dcterms:isPartOf (Website)</dt>
