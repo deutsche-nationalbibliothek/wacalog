@@ -1,6 +1,7 @@
 site_name: DNB Webarchive Katalog
-playback_base: http://webarchiv.apps.dnb.de/wayback/warcs/
+playback_base: "http://webarchiv.apps.dnb.de/wayback/warcs/"
 logo_path: resources/images/logo.png
+language: "de"
 theme:
   name: null
   custom_dir: templates
@@ -11,8 +12,8 @@ extra_javascript:
 plugins:
   - mkrdf:
       graph_file: data/websites.ttl
-      # sparql_endpoint: http://localhost:8080/
-      base_iri: https://webarchiv.dnb.de/
+      # sparql_endpoint: "http://webarchive-fuseki:3030/ds/query"
+      base_iri: "https://d-nb.info/webarchive/"
       class_template_map:
         http://purl.org/lobid/lv#ArchivedWebPage: archivedwebpage.html
         http://purl.org/ontology/bibo/Website: website.html
@@ -20,7 +21,7 @@ plugins:
         https://github.com/DOWARC/dowarc#WARCfile: warcfile.html
         https://github.com/DOWARC/dowarc#WARCrecord: warcrecord.html
       instance_template_map:
-        https://webarchiv.dnb.de/: home.html
+        "https://d-nb.info/webarchive": home.html
         https://webarchiv.apps.dnb.de/wacalog/: home.html
 hooks:
   - plugins/datetime_format.py

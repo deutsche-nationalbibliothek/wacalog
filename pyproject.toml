@@ -10,7 +10,8 @@ readme = "README.md"
 requires-python = ">=3.11,<4.0"
 dependencies = [
     "mkdocs (>=1.6.1,<2.0.0)",
-    "mkrdf @ git+https://github.com/aksw/mkrdf@feature/buildFromSparql",
+    "mkrdf @ file:///var/home/natanael/Documents/Workspaces/pub/mkrdf",
+    "jinja-rdf @ file:///var/home/natanael/Documents/Workspaces/pub/jinja-rdf",
 ]
 
 
@@ -20,3 +21,7 @@ build-backend = "poetry.core.masonry.api"
 
 [tool.poetry]
 package-mode = false
+
+[tool.poetry.dependencies]
+mkrdf = {develop = true}
+jinja-rdf = {develop = true}

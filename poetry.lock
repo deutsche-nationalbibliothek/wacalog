@@ -48,19 +48,21 @@ dev = ["flake8", "markdown", "twine", "wheel"]
 
 [[package]]
 name = "jinja-rdf"
-version = "0.1.9"
+version = "0.1.10"
 description = ""
 optional = false
-python-versions = "<4.0,>=3.11"
+python-versions = ">=3.11,<4.0"
 groups = ["main"]
-files = [
-    {file = "jinja_rdf-0.1.9-py3-none-any.whl", hash = "sha256:99bf3661d39775dbbbc61b41676ea2ec4996dd3d481550dcfbdb53173cec0403"},
-    {file = "jinja_rdf-0.1.9.tar.gz", hash = "sha256:d8f0a354cf704f3643b5595ea766c41a6609d3004d6f97d86152e7a3b82ba48f"},
-]
+files = []
+develop = true
 
 [package.dependencies]
 jinja2 = ">=3.1.4,<4.0.0"
 rdflib = ">=7.0.0,<9.0.0"
+
+[package.source]
+type = "directory"
+url = "../../pub/jinja-rdf"
 
 [[package]]
 name = "jinja2"
@@ -282,7 +284,7 @@ optional = false
 python-versions = ">=3.11,<4.0"
 groups = ["main"]
 files = []
-develop = false
+develop = true
 
 [package.dependencies]
 jinja-rdf = ">=0.1.8,<0.2.0"
@@ -291,10 +293,8 @@ mkdocs = ">=1.6.1,<2.0.0"
 rdflib = {git = "https://github.com/white-gecko/rdflib", rev = "feature/sparqlInitBindings"}
 
 [package.source]
-type = "git"
-url = "https://github.com/aksw/mkrdf"
-reference = "feature/buildFromSparql"
-resolved_reference = "f3304ce1b069c934bb5cc58977b225d2ca330dd7"
+type = "directory"
+url = "../../pub/mkrdf"
 
 [[package]]
 name = "packaging"
@@ -565,4 +565,4 @@ dev = ["black (>=19.3b0) ; python_version >= \"3.6\"", "pytest (>=4.6.2)"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.11,<4.0"
-content-hash = "09a07544abae7479503d9962e2b59f65a92a9ea87bb5115e1d4023c2ec1defac"
+content-hash = "821408105deed473c314f5b110a4a02a7d7befdbcd983bbe8e16d2d6031a66fa"

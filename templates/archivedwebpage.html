@@ -33,7 +33,7 @@
   <dd><a href="{{ pageResource | iri_resolver }}">{{ pageUrl }}</a></dd>
 </dl>
 
-{% set playback_date = snapshot_date_parsed | datetime_format("%Y%m%d") %}
+{% set playback_date = snapshot_date_parsed | datetime_format("%Y%m%d%H%M%S") %}
 {% set pwid_date = snapshot_date_parsed | datetime_format("%Y-%m-%dT%H:%M:%SZ") %}
 {% set pwid_base = "https://webarchiv.apps.dnb.de/pwidresolver/resolve?pwid=" %}
 {% set urn_base = "urn:pwid:webarchiv.dnb.de" %}
