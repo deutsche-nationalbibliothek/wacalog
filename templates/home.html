@@ -13,34 +13,26 @@
 
 {{ page.content }}
 
+{% set collections = resource | query(collection_query) %}
+{% if collections %}
 <h2>Collections</h2>
 <ul>
-{% for row in resource | query(collection_query) %}
+{% for row in collections %}
 {% set title = row.resource_iri | property("dc:title") %}
 <li><a href="{{ row.resource_iri | iri_resolver }}">{{ title }} ({{ row.resource_iri }})</a></li>
 {% endfor %}
 </ul>
+{% endif %}
 
+{% set websites = resource | query(website_query) %}
+{% if websites %}
 <h2>Websites</h2>
 <ul>
-{% for row in resource | query(website_query) %}
+{% for row in websites %}
 {% set title = row.resource_iri | property("dc:title") %}
 <li><a href="{{ row.resource_iri | iri_resolver }}">{{ title }} ({{ row.resource_iri }})</a></li>
 {% endfor %}
 </ul>
-
-<h2>Snapshots</h2>
-<ul>
-{% for row in resource | query(snapshot_query) %}
-<li><a href="{{ row.resource_iri | iri_resolver }}">{{ row.resource_iri }}</a></li>
-{% endfor %}
-</ul>
-
-<h2>WARC Files</h2>
-<ul>
-{% for row in resource | query(warcfile_query) %}
-<li><a href="{{ row.resource_iri | iri_resolver }}">{{ row.resource_iri }}</a></li>
-{% endfor %}
-</ul>
+{% endif %}
 
 {% endblock %}

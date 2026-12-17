@@ -23,5 +23,7 @@ plugins:
       instance_template_map:
         "https://d-nb.info/webarchive": home.html
         https://webarchiv.apps.dnb.de/wacalog/: home.html
+        https://webarchiv.apps.dnb.de/wacalog/snapshots/: snapshots.html
+        https://webarchiv.apps.dnb.de/wacalog/warcfiles/: warcfiles.html
 hooks:
   - plugins/datetime_format.py
